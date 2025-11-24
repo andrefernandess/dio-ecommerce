@@ -1,0 +1,12 @@
+<% content_for :title, "Editing fornecedores endereco" %>
+
+<h1>Editing fornecedores endereco</h1>
+
+<%= render "form", fornecedores_endereco: @fornecedores_endereco %>
+
+<br>
+
+<div>
+  <%= link_to "Show this fornecedores endereco", fornecedor_fornecedores_endereco_path(@fornecedores_endereco.fornecedor_id, @fornecedores_endereco.id) %> |
+  <%= link_to "Back to fornecedores enderecos", fornecedor_fornecedores_enderecos_path(@fornecedor) %>
+</div>

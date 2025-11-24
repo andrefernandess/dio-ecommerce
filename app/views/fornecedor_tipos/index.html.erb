@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Fornecedor tipos" %>
+
+<h1>Fornecedor tipos</h1>
+
+<div id="fornecedor_tipos">
+  <% @fornecedor_tipos.each do |fornecedor_tipo| %>
+    <%= render fornecedor_tipo %>
+    <p>
+      <%= link_to "Show this fornecedor tipo", fornecedor_tipo %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New fornecedor tipo", new_fornecedor_tipo_path %>

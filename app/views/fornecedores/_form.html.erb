@@ -25,6 +25,22 @@
     <%= form.label :endereco, style: "display: block" %>
     <%= form.textarea :endereco, class:"form-control" %>
   </div>
+  <div class="col-sm-6">
+    <%= form.label :email, style: "display: block" %>
+    <%= form.text_field :email, class:"form-control" %>
+  </div>
+  <div class="col-sm-6">
+    <%= form.label :cep, style: "display: block" %>
+    <%= form.text_field :cep, class:"form-control" %>
+  </div>
+  <div class="col-sm-6">
+    <%= form.label :termos, style: "display: block" %>
+    <%= form.check_box :termos %>
+  </div>
+  <div class="col-sm-6">
+    <%= form.label :fornecedor_tipo_id, "Tipo de Fornecedor", style: "display: block" %>
+    <%= form.collection_select :fornecedor_tipo_id, @fornecedor_tipos, :id, :nome, { prompt: "Selecione o tipo de fornecedor" }, { class: "form-select" } %>
+  </div>
 <br>
   <div class="col-sm-6">
     <%= form.submit "Salvar", class: "btn btn-success" %>

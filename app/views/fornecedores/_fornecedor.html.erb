@@ -18,5 +18,14 @@
     <strong>Data de criacao:</strong>
     <%= formatar_data(fornecedor.created_at) %>
   </div>
+
+  <div>
+    <strong>Tipo de Fornecedor:</strong>
+    <%= fornecedor.fornecedor_tipo&.nome %>
+  </div>
+
+  <div>
+    <%= link_to "Cadastrar endereço", fornecedor_fornecedores_enderecos_path(fornecedor)%>
+  </div>
   <hr>
 </div>

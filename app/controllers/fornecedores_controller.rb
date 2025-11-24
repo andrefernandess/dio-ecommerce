@@ -1,5 +1,6 @@
 class FornecedoresController < ApplicationController
   before_action :set_fornecedor, only: %i[ show edit update destroy ]
+  before_action :load_fornecedor_tipos, only: %i[ new edit create update ]
 
   # GET /fornecedores or /fornecedores.json
   def index
@@ -65,6 +66,10 @@ class FornecedoresController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def fornecedor_params
-      params.expect(fornecedor: [ :nome, :cnpj, :endereco ])
+      params.expect(fornecedor: [ :nome, :cnpj, :endereco, :email, :cep, :termos, :fornecedor_tipo_id ])
+    end
+
+    def load_fornecedor_tipos
+      @fornecedor_tipos = FornecedorTipo.all
     end
 end

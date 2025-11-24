@@ -17,35 +17,27 @@ class CarrosController < ApplicationController
   end
 
   def criar
-    carro = Carro.new(marca: params[:marca], modelo: params[:modelo], ano: params[:ano])
-    if carro.marca.blank? && carro.modelo.blank? && carro.ano.blank?
-      flash[:error] = "Todos os campos são obrigatórios."
-      redirect_to "/carros/novo"
-    else
+    @carro = Carro.new(marca: params[:marca], modelo: params[:modelo], ano: params[:ano])
+      if @carro.save
+        flash[:notice] = "Carro criado com sucesso."
+        redirect_to carros_index_path
+      end
 
-      carro.save
-      flash[:notice] = "Carro criado com sucesso."
-      redirect_to carros_index_path
-    end
+      render :novo, status: :unprocessable_entity
   end
 
   def alterar
-    carro = Carro.find(params[:id])
-    carro.marca =  params[:marca]
-    carro.modelo = params[:modelo]
-    carro.ano = params[:ano]
+    @carro = Carro.find(params[:id])
+    @carro.marca =  params[:marca]
+    @carro.modelo = params[:modelo]
+    @carro.ano = params[:ano]
 
-    if carro.marca.blank? || carro.modelo.blank? || carro.ano.blank?
-      flash[:error] = "Todos os campos são obrigatórios."
-      @carro = carro
-      redirect_to carro_editar_path(carro.id)
-    else
-
-      carro.save
-
+    if @carro.save
       flash[:notice] = "Carro alterado com sucesso."
-      redirect_to carro_show_path(carro.id)
+      redirect_to carros_index_path and return
     end
+
+    render :editar, status: :unprocessable_entity
   end
 
   def apagar
